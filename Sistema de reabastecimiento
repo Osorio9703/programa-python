@@ -1,0 +1,45 @@
+# Nombre: Cristian Alejandro Osorio Amaya
+# Grupo: 620
+# Programa: Ingenieria de Sistemas
+# Codigo fuente: Autoria propia
+
+# Matriz con la información de los artículos
+inventario = [[91, "Lavadora", 2, 6],[92, "Freidora", 5, 5],[93, "Portatil", 14, 10],[94, "Aspiradora", 20, 15],[95, "Nevera", 3, 4]]
+
+# Funcion para calcular la cantidad que se debe solicitar
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad_pedir = stock_minimo - stock_actual
+    else:
+        cantidad_pedir = 0
+
+    return cantidad_pedir
+
+# Mostrar resultados del inventario
+print("SISTEMA DE INVENTARIO")
+print("\nArticulos que necesitan reabastecimiento:\n")
+
+# Ciclo que recorre la matriz de inventario en cada posición  
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+# Condicional que indica si el articulo necesita reabastecimiento o no y muestra la información correspondiente 
+    if cantidad > 0:
+        print("Articulo:", nombre)
+        print("Codigo:", codigo)
+        print("Cantidad a solicitar:", cantidad)
+        print("--------------------------------------")
+
+    else:
+        print("Articulo:", nombre)
+        print("Codigo:", codigo)
+        print("Cantidad a solicitar: 0")
+        print("No necesita reabastecimiento.")
+        print("--------------------------------------")
+
+print("\nProceso de inventario finalizado.")
